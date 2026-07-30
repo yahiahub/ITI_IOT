@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>WCE for IoT — جدول المحاضرات</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A1220;
+    --panel: #101B2E;
+    --panel-2: #0D1728;
+    --line: #1E2C44;
+    --line-soft: #16223A;
+    --text: #E8EEF7;
+    --text-dim: #7C8AA5;
+    --text-faint: #4B5A75;
+
+    --cyan: #29D8C6;   --cyan-bg:#0E2A2A;   --cyan-line:#1B4A47;
+    --orange:#F4A24A;  --orange-bg:#2B2013; --orange-line:#4A3A1E;
+    --violet:#9C86F2;  --violet-bg:#211C36; --violet-line:#382E5B;
+    --green: #6FCB6E;  --green-bg:#152417;  --green-line:#274127;
+    --pink:  #F179A8;  --pink-bg:  #2A1620; --pink-line: #472436;
+    --amber: #F2C744;  --amber-bg: #2A2311; --amber-line:#4A3E1B;
+    --blue:  #58A6F6;  --blue-bg:  #131F2E; --blue-line: #21384F;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 500px at 15% -10%, #10233a 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, #14202f 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Cairo', sans-serif;
+    padding:36px 18px 60px;
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;}
+
+  /* ---------- HEADER ---------- */
+  .header{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px 30px;
+    margin-bottom:22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .header::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px),
+      linear-gradient(0deg, var(--line-soft) 1px, transparent 1px);
+    background-size:26px 26px;
+    opacity:.35;
+    mask-image:linear-gradient(120deg, black, transparent 70%);
+  }
+  .h-left{position:relative;z-index:1;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:.12em;
+    color:var(--cyan);
+    font-size:12.5px;font-weight:700;
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:10px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);}
+  h1{
+    font-size:30px;font-weight:900;margin:0 0 6px;
+    background:linear-gradient(90deg,#fff,#b9c8de);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--text-dim);font-size:14.5px;font-weight:600;}
+  .chip{
+    position:relative;z-index:1;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--text-dim);
+    border:1px solid var(--line);
+    background:var(--panel-2);
+    padding:8px 14px;border-radius:10px;
+    text-align:center;line-height:1.5;
+  }
+  .chip b{display:block;color:var(--text);font-size:15px;}
+
+  /* ---------- LEGEND ---------- */
+  .legend{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin-bottom:22px;
+  }
+  .tag{
+    display:flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;
+    padding:7px 13px;border-radius:20px;
+    border:1px solid;
+  }
+  .tag i{width:9px;height:9px;border-radius:50%;flex:none;}
+
+  .tag.iot   {color:var(--cyan);   border-color:var(--cyan-line);   background:var(--cyan-bg);}   .tag.iot i{background:var(--cyan);}
+  .tag.matlab{color:var(--orange); border-color:var(--orange-line); background:var(--orange-bg);} .tag.matlab i{background:var(--orange);}
+  .tag.embc  {color:var(--violet); border-color:var(--violet-line); background:var(--violet-bg);} .tag.embc i{background:var(--violet);}
+  .tag.linux {color:var(--green);  border-color:var(--green-line);  background:var(--green-bg);}  .tag.linux i{background:var(--green);}
+  .tag.wcomm {color:var(--pink);   border-color:var(--pink-line);   background:var(--pink-bg);}   .tag.wcomm i{background:var(--pink);}
+  .tag.hw    {color:var(--amber);  border-color:var(--amber-line);  background:var(--amber-bg);}  .tag.hw i{background:var(--amber);}
+  .tag.lora  {color:var(--blue);   border-color:var(--blue-line);   background:var(--blue-bg);}   .tag.lora i{background:var(--blue);}
+  .tag.off   {color:var(--text-faint); border-color:var(--line);    background:var(--panel-2);}   .tag.off i{background:var(--text-faint);}
+
+  /* ---------- TABLE CARD ---------- */
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+  }
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  thead th{
+    background:var(--panel-2);
+    color:var(--text-dim);
+    font-family:'JetBrains Mono',monospace;
+    font-weight:600;font-size:12px;letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:14px 12px;
+    border-bottom:1px solid var(--line);
+    text-align:center;
+  }
+  thead th:first-child{text-align:right;padding-right:22px;}
+  thead .grp{
+    background:var(--panel-2);
+    color:var(--cyan);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.1em;
+    padding:8px 12px;border-bottom:1px solid var(--line-soft);
+    text-align:center;
+  }
+
+  tbody tr{border-bottom:1px solid var(--line-soft);}
+  tbody tr:last-child{border-bottom:none;}
+  tbody tr:hover{background:rgba(255,255,255,0.02);}
+  tbody tr.weekend-off td{opacity:.45;}
+
+  td{padding:11px 12px;vertical-align:middle;}
+  td.day-cell{
+    text-align:right;padding-right:22px;
+    white-space:nowrap;
+  }
+  .day-name{font-weight:700;color:var(--text);font-size:14px;}
+  .day-date{
+    display:block;font-family:'JetBrains Mono',monospace;
+    color:var(--text-dim);font-size:11.5px;margin-top:2px;
+  }
+
+  .cell{text-align:center;}
+  .session{
+    display:inline-flex;flex-direction:column;gap:3px;
+    padding:8px 12px;border-radius:10px;border:1px solid;
+    min-width:190px;
+  }
+  .session .topic{font-weight:700;font-size:13px;}
+  .session .instr{font-size:11.5px;font-weight:600;opacity:.85;}
+  .session + .session{margin-top:6px;}
+
+  .session.iot   {color:var(--cyan);   border-color:var(--cyan-line);   background:var(--cyan-bg);}
+  .session.matlab{color:var(--orange); border-color:var(--orange-line); background:var(--orange-bg);}
+  .session.embc  {color:var(--violet); border-color:var(--violet-line); background:var(--violet-bg);}
+  .session.linux {color:var(--green);  border-color:var(--green-line);  background:var(--green-bg);}
+  .session.wcomm {color:var(--pink);   border-color:var(--pink-line);   background:var(--pink-bg);}
+  .session.hw    {color:var(--amber);  border-color:var(--amber-line);  background:var(--amber-bg);}
+  .session.lora  {color:var(--blue);   border-color:var(--blue-line);   background:var(--blue-bg);}
+
+  .off-txt{font-family:'JetBrains Mono',monospace;color:var(--text-faint);font-size:12px;}
+
+  .week-break td{
+    padding:0;height:14px;background:
+      repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px);
+    background-position:center;background-repeat:repeat-x;background-size:16px 1px;
+    border-bottom:1px solid var(--line-soft);
+  }
+
+  .footer-note{
+    margin-top:18px;color:var(--text-faint);font-size:12.5px;
+    text-align:center;font-family:'JetBrains Mono',monospace;
+  }
+
+  @media (max-width:760px){
+    .header{flex-direction:column;align-items:flex-start;}
+    table{font-size:12.5px;}
+    .session{min-width:140px;padding:6px 9px;}
+    .session .topic{font-size:11.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="h-left">
+      <div class="eyebrow"><span class="dot"></span>WCE FOR IOT · SUB GROUP SCHEDULE</div>
+      <h1>جدول محاضرات IoT</h1>
+      <div class="sub">3 أغسطس ← 29 أغسطس 2026</div>
+    </div>
+    <div class="chip">المدة الكلية<b>28 يوم</b></div>
+  </div>
+
+  <div class="legend">
+    <div class="tag iot"><i></i>Intro to IoT</div>
+    <div class="tag matlab"><i></i>MATLAB</div>
+    <div class="tag embc"><i></i>Embedded C</div>
+    <div class="tag linux"><i></i>Linux for Embedded</div>
+    <div class="tag wcomm"><i></i>Wireless Comm.</div>
+    <div class="tag hw"><i></i>HW / LoRaWAN Interfacing</div>
+    <div class="tag lora"><i></i>LoRaWAN</div>
+    <div class="tag off"><i></i>يوم راحة</div>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2" style="vertical-align:bottom;">اليوم / التاريخ</th>
+          <th class="grp" colspan="1">1st — 09:00 → 12:00</th>
+          <th class="grp" colspan="1">2rd — 12:00 → 03:00</th>
+        </tr>
+        <tr>
+          <th>Group 1</th>
+          <th>Group 2</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr>
+          <td class="day-cell"><span class="day-name">Monday</span><span class="day-date">3 Aug 2026</span></td>
+          <td class="cell"><div class="session iot"><span class="topic">Intro to IoT</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+          <td class="cell"><div class="session iot"><span class="topic">Intro to IoT</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Tuesday</span><span class="day-date">4 Aug 2026</span></td>
+          <td class="cell"><div class="session matlab"><span class="topic">MATLAB</span><span class="instr">Mariam Abdelrahman</span></div></td>
+          <td class="cell"><div class="session matlab"><span class="topic">MATLAB</span><span class="instr">Mariam Abdelrahman</span></div></td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Wednesday</span><span class="day-date">5 Aug 2026</span></td>
+          <td class="cell"><div class="session matlab"><span class="topic">MATLAB</span><span class="instr">Mariam Abdelrahman</span></div></td>
+          <td class="cell"><div class="session matlab"><span class="topic">MATLAB</span><span class="instr">Mariam Abdelrahman</span></div></td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Thursday</span><span class="day-date">6 Aug 2026</span></td>
+          <td class="cell"><div class="session embc"><span class="topic">Intro to Programming (Embedded C)</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+          <td class="cell"><div class="session embc"><span class="topic">Intro to Programming (Embedded C)</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+        </tr>
+        <tr class="weekend-off">
+          <td class="day-cell"><span class="day-name">Friday</span><span class="day-date">7 Aug 2026</span></td>
+          <td class="cell off-txt">—</td>
+          <td class="cell off-txt">—</td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Saturday</span><span class="day-date">8 Aug 2026</span></td>
+          <td class="cell"><div class="session embc"><span class="topic">Intro to Programming (Embedded C)</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+          <td class="cell"><div class="session embc"><span class="topic">Intro to Programming (Embedded C)</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+        </tr>
+
+        <tr class="week-break"><td colspan="3"></td></tr>
+
+        <tr class="weekend-off">
+          <td class="day-cell"><span class="day-name">Sunday</span><span class="day-date">9 Aug 2026</span></td>
+          <td class="cell off-txt">—</td><td class="cell off-txt">—</td>
+        </tr>
+        <tr class="weekend-off">
+          <td class="day-cell"><span class="day-name">Monday</span><span class="day-date">10 Aug 2026</span></td>
+          <td class="cell off-txt">—</td><td class="cell off-txt">—</td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Tuesday</span><span class="day-date">11 Aug 2026</span></td>
+          <td class="cell"><div class="session embc"><span class="topic">Intro to Programming (Embedded C)</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+          <td class="cell"><div class="session embc"><span class="topic">Intro to Programming (Embedded C)</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+        </tr>
+        <tr class="weekend-off">
+          <td class="day-cell"><span class="day-name">Wednesday</span><span class="day-date">12 Aug 2026</span></td>
+          <td class="cell off-txt">—</td><td class="cell off-txt">—</td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Thursday</span><span class="day-date">13 Aug 2026</span></td>
+          <td class="cell"><div class="session embc"><span class="topic">Intro to Programming (Embedded C)</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+          <td class="cell"><div class="session embc"><span class="topic">Intro to Programming (Embedded C)</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Friday</span><span class="day-date">14 Aug 2026</span></td>
+          <td class="cell"><div class="session linux"><span class="topic">Linux for Embedded Systems</span><span class="instr">Amin</span></div></td>
+          <td class="cell"><div class="session linux"><span class="topic">Linux for Embedded Systems</span><span class="instr">Amin</span></div></td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Saturday</span><span class="day-date">15 Aug 2026</span></td>
+          <td class="cell"><div class="session linux"><span class="topic">Linux for Embedded Systems</span><span class="instr">Amin</span></div></td>
+          <td class="cell"><div class="session linux"><span class="topic">Linux for Embedded Systems</span><span class="instr">Amin</span></div></td>
+        </tr>
+
+        <tr class="week-break"><td colspan="3"></td></tr>
+
+        <tr>
+          <td class="day-cell"><span class="day-name">Sunday</span><span class="day-date">16 Aug 2026</span></td>
+          <td class="cell"><div class="session embc"><span class="topic">Intro to Programming (Embedded C)</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+          <td class="cell"><div class="session embc"><span class="topic">Intro to Programming (Embedded C)</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+        </tr>
+        <tr class="weekend-off">
+          <td class="day-cell"><span class="day-name">Monday</span><span class="day-date">17 Aug 2026</span></td>
+          <td class="cell off-txt">—</td><td class="cell off-txt">—</td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Tuesday</span><span class="day-date">18 Aug 2026</span></td>
+          <td class="cell"><div class="session embc"><span class="topic">Intro to Programming (Embedded C)</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+          <td class="cell"><div class="session embc"><span class="topic">Intro to Programming (Embedded C)</span><span class="instr">Abdelrahman Elnobi</span></div></td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Wednesday</span><span class="day-date">19 Aug 2026</span></td>
+          <td class="cell"><div class="session wcomm"><span class="topic">Wireless Comm. for IoT</span><span class="instr">Mariam Abdelrahman</span></div></td>
+          <td class="cell"><div class="session wcomm"><span class="topic">Wireless Comm. for IoT</span><span class="instr">Mariam Abdelrahman</span></div></td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Thursday</span><span class="day-date">20 Aug 2026</span></td>
+          <td class="cell"><div class="session wcomm"><span class="topic">Wireless Comm. for IoT</span><span class="instr">Mariam Abdelrahman</span></div></td>
+          <td class="cell"><div class="session wcomm"><span class="topic">Wireless Comm. for IoT</span><span class="instr">Mariam Abdelrahman</span></div></td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Friday</span><span class="day-date">21 Aug 2026</span></td>
+          <td class="cell"><div class="session hw"><span class="topic">HW Interfacing</span><span class="instr">Amin</span></div></td>
+          <td class="cell"><div class="session hw"><span class="topic">HW Interfacing</span><span class="instr">Amin · Gehad</span></div></td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Saturday</span><span class="day-date">22 Aug 2026</span></td>
+          <td class="cell"><div class="session hw"><span class="topic">HW Interfacing</span><span class="instr">Amin</span></div></td>
+          <td class="cell"><div class="session hw"><span class="topic">HW Interfacing</span><span class="instr">Amin · Gehad</span></div></td>
+        </tr>
+
+        <tr class="week-break"><td colspan="3"></td></tr>
+
+        <tr>
+          <td class="day-cell"><span class="day-name">Sunday</span><span class="day-date">23 Aug 2026</span></td>
+          <td class="cell"><div class="session lora"><span class="topic">LoRaWAN</span><span class="instr">Mariam Abdelrahman</span></div></td>
+          <td class="cell"><div class="session lora"><span class="topic">LoRaWAN</span><span class="instr">Mariam Abdelrahman</span></div></td>
+        </tr>
+        <tr class="weekend-off">
+          <td class="day-cell"><span class="day-name">Monday</span><span class="day-date">24 Aug 2026</span></td>
+          <td class="cell off-txt">—</td><td class="cell off-txt">—</td>
+        </tr>
+        <tr class="weekend-off">
+          <td class="day-cell"><span class="day-name">Tuesday</span><span class="day-date">25 Aug 2026</span></td>
+          <td class="cell off-txt">—</td><td class="cell off-txt">—</td>
+        </tr>
+        <tr class="weekend-off">
+          <td class="day-cell"><span class="day-name">Wednesday</span><span class="day-date">26 Aug 2026</span></td>
+          <td class="cell off-txt">—</td><td class="cell off-txt">—</td>
+        </tr>
+        <tr class="weekend-off">
+          <td class="day-cell"><span class="day-name">Thursday</span><span class="day-date">27 Aug 2026</span></td>
+          <td class="cell off-txt">—</td><td class="cell off-txt">—</td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Friday</span><span class="day-date">28 Aug 2026</span></td>
+          <td class="cell">
+            <div class="session hw"><span class="topic">HW Interfacing</span><span class="instr">Amin</span></div>
+            <div class="session lora"><span class="topic">LoRaWAN Interfacing</span><span class="instr">Amin</span></div>
+          </td>
+          <td class="cell">
+            <div class="session hw"><span class="topic">HW Interfacing</span><span class="instr">Amin · Gehad</span></div>
+            <div class="session lora"><span class="topic">LoRaWAN Interfacing</span><span class="instr">Amin · Gehad</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="day-cell"><span class="day-name">Saturday</span><span class="day-date">29 Aug 2026</span></td>
+          <td class="cell">
+            <div class="session lora"><span class="topic">LoRaWAN Interfacing</span><span class="instr">Amin</span></div>
+          </td>
+          <td class="cell">
+            <div class="session lora"><span class="topic">LoRaWAN Interfacing</span><span class="instr">Amin · Gehad</span></div>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-note">WCE FOR IOT — إعادة تصميم الجدول الأصلي لتوضيح المحاضرات والمحاضرين</div>
+
+</div>
+</body>
+</html>
